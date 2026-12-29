@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="GOLD AI TRADER - XAUUSD analysis and risk dashboard." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>GOLD AI TRADER</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">G</div><div><strong>GOLD AI TRADER</strong><small>XAUUSD COMMAND CENTER</small></div></div>
+    <span class="mode-pill"><i></i> DEMO / SIMULATION</span>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR TRADING WORKSPACE</p><h1>Gold market<br><span>intelligence.</span></h1>
+      <p class="sub">Plan carefully. Protect capital. Test before execution.</p></div>
+      <div class="gold-orb" aria-hidden="true"><span>Au</span></div>
+    </section>
+
+    <section class="notice"><b>Prototype mode</b><span>Prices, signals and trades below are examples only. No broker connection or live orders are active.</span></section>
+
+    <section class="section-head"><div><p class="eyebrow">MARKET OVERVIEW</p><h2>XAUUSD</h2></div><span class="chip">M1 · M5</span></section>
+    <div class="grid two">
+      <article class="metric"><span>Market price</span><strong id="price">—</strong><small>Example value · not live</small></article>
+      <article class="metric"><span>Trend bias</span><strong class="neutral" id="trend">WAIT</strong><small>Awaiting live data</small></article>
+    </div>
+
+    <section class="panel signal-panel">
+      <div class="panel-top"><div><p class="eyebrow">AI SETUP MONITOR</p><h3>Signal assessment</h3></div><span class="signal-badge" id="signalBadge">NO SIGNAL</span></div>
+      <div class="signal-main"><div class="signal-icon">◎</div><div><strong id="signalTitle">Waiting for market data</strong><p id="signalText">Connect a verified market-data source before evaluating a setup.</p></div></div>
+      <div class="checks">
+        <div><span>Liquidity sweep</span><b>Not checked</b></div>
+        <div><span>BOS / CHoCH</span><b>Not checked</b></div>
+        <div><span>FVG confirmation</span><b>Not checked</b></div>
+        <div><span>Volume confirmation</span><b>Not checked</b></div>
+      </div>
+    </section>
+
+    <section class="section-head"><div><p class="eyebrow">CAPITAL PROTECTION</p><h2>Risk calculator</h2></div></section>
+    <section class="panel">
+      <div class="form-grid">
+        <label>Account balance (USD)<input id="balance" type="number" inputmode="decimal" value="50000" min="0"></label>
+        <label>Risk per trade (%)<input id="risk" type="number" inputmode="decimal" value="0.25" min="0.01" max="5" step="0.05"></label>
+        <label>Stop distance (price units)<input id="stop" type="number" inputmode="decimal" value="5" min="0.01" step="0.1"></label>
+        <label>Contract units per lot<input id="contract" type="number" inputmode="decimal" value="100" min="1"></label>
+      </div>
+      <button class="primary full" id="calculate">Calculate position size</button>
+      <div class="result-grid">
+        <div><span>Risk amount</span><strong id="riskAmount">$125.00</strong></div>
+        <div><span>Estimated lots*</span><strong id="lots">0.25</strong></div>
+      </div>
+      <p class="fine">*Illustrative calculation: risk amount ÷ (stop distance × contract units). Confirm your broker's XAUUSD contract specification, tick value, account currency and volume rules before using any result. This is not an order ticket.</p>
+    </section>
+
+    <section class="section-head"><div><p class="eyebrow">DISCIPLINE</p><h2>Trading rules</h2></div></section>
+    <section class="panel rules">
+      <div><span>Market</span><b>XAUUSD only</b></div>
+      <div><span>Analysis timeframes</span><b>1 minute / 5 minutes</b></div>
+      <div><span>Risk/reward target</span><b>1 : 2</b></div>
+      <div><span>Maximum trades/day</span><b>2 (planned limit)</b></div>
+      <div><span>Execution</span><b class="warning">Disabled</b></div>
+    </section>
+
+    <section class="section-head"><div><p class="eyebrow">PAPER TRADING</p><h2>Trade journal</h2></div></section>
+    <section class="panel">
+      <p class="sub compact">Record practice trades locally on this device. These entries are not sent to FTMO.</p>
+      <div class="form-grid">
+        <label>Direction<select id="direction"><option>Buy</option><option>Sell</option></select></label>
+        <label>Result (USD)<input id="pnl" type="number" inputmode="decimal" placeholder="e.g. 25 or -15"></label>
+      </div>
+      <button class="secondary full" id="addTrade">Add paper trade</button>
+      <div id="journal" class="journal"><p class="empty">No paper trades recorded yet.</p></div>
+      <button class="text-button" id="clearJournal">Clear local journal</button>
+    </section>
+
+    <section class="panel connection">
+      <p class="eyebrow">BROKER CONNECTION</p><h3>FTMO · cTrader Demo</h3>
+      <p class="sub">Not connected. The next development stage is a secure cTrader demo integration using an external execution service. Never place broker passwords or API secrets in this app's front-end files.</p>
+      <span class="chip muted">API integration: not configured</span>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><a href="#top" class="active">Overview</a><a href="#calculate">Risk</a><a href="#journal">Journal</a></nav>
+  <footer>GOLD AI TRADER · Prototype build 0.1 · Simulation only</footer>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
